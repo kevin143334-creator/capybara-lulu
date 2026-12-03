@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>水豚噜噜 · 设置</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background: #fdf6ec;
+      color: #5d3b28;
+      padding: 22px 26px 18px;
+      user-select: none;
+    }
+    h1 { font-size: 20px; letter-spacing: .5px; }
+    .sub { font-size: 12px; color: #a07b5f; margin-top: 4px; margin-bottom: 18px; }
+    .card {
+      background: #fffaf2;
+      border: 1px solid #f0dcc4;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(120, 80, 50, .05);
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; min-height: 34px; }
+    .row + .row { margin-top: 10px; }
+    .label { font-size: 14px; font-weight: 600; }
+    .hint { font-size: 11px; color: #a98b70; margin-top: 2px; }
+    input[type=range] { width: 150px; accent-color: #c98b5e; }
+    .value { font-size: 12px; color: #a07b5f; width: 38px; text-align: right; }
+    .switch { position: relative; width: 44px; height: 25px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0; background: #ddd0c2;
+      border-radius: 25px; cursor: pointer; transition: .2s;
+    }
+    .slider::before {
+      content: ""; position: absolute; width: 19px; height: 19px;
+      left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,.2);
+    }
+    .switch input:checked + .slider { background: #c98b5e; }
+    .switch input:checked + .slider::before { transform: translateX(19px); }
+    .actions { display: flex; gap: 10px; margin-top: 16px; }
+    button {
+      flex: 1; border: none; border-radius: 10px; padding: 10px;
+      font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+      background: #f1e2ce; color: #6b4630;
+    }
+    button.primary { background: #c98b5e; color: #fff; }
+    button:hover { filter: brightness(.97); }
+    .test-row { display: flex; gap: 8px; margin-top: 8px; }
+    .test-row button { padding: 8px; font-size: 12px; }
+    .about { font-size: 11px; color: #ad9076; text-align: center; margin-top: 14px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <h1>🐹 水豚噜噜 · 设置</h1>
+  <p class="sub">慢慢来，比较快。</p>
+
+  <div class="card">
+    <div class="row">
+      <div><div class="label">体型大小</div><div class="hint">调整桌宠的显示尺寸</div></div>
+      <div><input id="scale" type="range" min="60" max="180" step="5" /><span class="value" id="scale-val"></span></div>
+    </div>
+    <div class="row">
+      <div><div class="label">不透明度</div><div class="hint">让它悄悄融入桌面</div></div>
+      <div><input id="opacity" type="range" min="30" max="100" step="5" /><span class="value" id="opacity-val"></span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row"><div class="label">气泡对话</div><label class="switch"><input type="checkbox" id="bubbles" /><span class="slider"></span></label></div>
+    <div class="row"><div class="label">互动音效</div><label class="switch"><input type="checkbox" id="sound" /><span class="slider"></span></label></div>
+    <div class="row"><div class="label">窗口置顶</div><label class="switch"><input type="checkbox" id="alwaysOnTop" /><span class="slider"></span></label></div>
+    <div class="row"><div class="label">鼠标穿透</div><label class="switch"><input type="checkbox" id="clickThrough" /><span class="slider"></span></label></div>
+    <div class="row"><div class="label">开机自启</div><label class="switch"><input type="checkbox" id="autoLaunch" /><span class="slider"></span></label></div>
+  </div>
+
+  <div class="card">
+    <div class="label">试试互动</div>
+    <div class="test-row">
+      <button data-action="petted">摸摸头</button>
+      <button data-action="eat">投喂柚子</button>
+      <button data-action="happy">开心一下</button>
+      <button data-action="sleep">去睡觉</button>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button id="reset">恢复默认</button>
+    <button id="close" class="primary">完成</button>
+  </div>
+
+  <p class="about">参考 qianyiai/KuroCat 的桌宠理念制作 · 用 Electron 实现<br />拖动噜噜可以移动位置，右键有更多玩法</p>
+
+  <script src="settings.js"></script>
+</body>
+</html>
